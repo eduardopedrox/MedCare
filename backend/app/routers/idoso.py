@@ -62,6 +62,29 @@ def historico_consultas(
     ]
 
 
+@router.get("/documentos")
+def listar_documentos(
+    usuario: models.Usuario = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    idoso = _idoso_do_usuario(usuario, db)
+    documentos = (
+        db.query(models.Documento)
+        .filter(models.Documento.idoso_id == idoso.id)
+        .order_by(models.Documento.data_criacao.desc())
+        .all()
+    )
+    return [
+        {
+            "id": d.id,
+            "tipo": d.tipo,
+            "arquivo_url": d.arquivo_url,
+            "data_criacao": d.data_criacao.isoformat() if d.data_criacao else None,
+        }
+        for d in documentos
+    ]
+
+
 @router.get("/profissionais-disponiveis")
 def profissionais_disponiveis(db: Session = Depends(get_db)):
     """Lista médicos disponíveis para agendamento (tela de escolha do médico)."""

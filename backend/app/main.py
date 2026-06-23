@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from .database import Base, engine
-from .routers import auth, idoso
+from .routers import auth, idoso, documentos
 
 # Cria as tabelas automaticamente (para produção real, considere usar Alembic)
 Base.metadata.create_all(bind=engine)
@@ -25,6 +25,7 @@ app.add_middleware(
 
 app.include_router(auth.router)
 app.include_router(idoso.router)
+app.include_router(documentos.router)
 
 
 @app.get("/")

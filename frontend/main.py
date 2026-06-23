@@ -5,6 +5,8 @@ from screens.landing import build_landing_view
 from screens.login import build_login_view
 from screens.cadastro import build_cadastro_view
 from screens.recuperar_senha import build_recuperar_senha_view
+from screens.dashboard import DashboardScreen
+from screens.documentos import build_documentos_view
 from screens.idoso_home import build_idoso_home_view
 from screens.idoso_medicamentos import build_idoso_medicamentos_view
 from screens.idoso_historico import build_idoso_historico_view
@@ -18,10 +20,7 @@ def main(page: ft.Page):
     page.padding = 0
 
     def rota_pos_autenticacao():
-        if sessao.modalidade == "idoso":
-            page.go("/idoso/home")
-        else:
-            page.go("/idoso/home")
+        page.go("/dashboard")
 
     def on_login_sucesso(dados):
         sessao.definir(dados)
@@ -64,6 +63,19 @@ def main(page: ft.Page):
                 page.go("/login")
                 return
             page.views.append(build_idoso_agendar_view(page))
+        elif route == "/dashboard":
+            if not sessao.autenticado():
+                page.go("/login")
+                return
+            page.views.append(DashboardScreen(page, {
+                "nome": sessao.nome,
+                "modalidade": sessao.modalidade,
+            }))
+        elif route == "/idoso/documentos":
+            if not sessao.autenticado():
+                page.go("/login")
+                return
+            page.views.append(build_documentos_view(page))
         else:
             page.views.append(build_landing_view(page))
 

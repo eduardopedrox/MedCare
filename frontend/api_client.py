@@ -57,3 +57,12 @@ def listar_profissionais_disponiveis() -> list:
     with httpx.Client(timeout=15) as client:
         resp = client.get(f"{API_BASE_URL}/idoso/profissionais-disponiveis")
         return _tratar_resposta(resp)
+
+
+def listar_documentos(token: str) -> list:
+    with httpx.Client(timeout=15) as client:
+        resp = client.get(
+            f"{API_BASE_URL}/idoso/documentos",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        return _tratar_resposta(resp)
